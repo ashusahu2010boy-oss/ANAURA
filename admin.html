@@ -1,24 +1,35 @@
 <!doctype html><html lang="hi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Anaura Admin</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0}:root{--bg:#1a0e2a;--s:#2d1b47;--g:#d4af37;--l:rgba(217,204,230,.18);--c:#faf6ef;--m:#b9a9cc}
-body{background:var(--bg);color:var(--c);font:14px/1.55 'Plus Jakarta Sans',sans-serif}
-.brand,h2{font-family:'Playfair Display',serif;font-weight:500}.brand{font-size:21px;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}h2{font-size:26px;margin-bottom:20px}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 28px;border-bottom:1px solid var(--l);position:sticky;top:0;background:var(--bg);z-index:5}
-.wrap{display:flex}nav{width:220px;flex:none;padding:18px 12px;border-right:1px solid var(--l);min-height:calc(100vh - 70px)}
-nav button{display:block;width:100%;text-align:left;background:none;color:var(--m);border-radius:6px;font-weight:500;padding:9px 14px}nav button.on{background:var(--s);color:var(--c);box-shadow:inset 3px 0 var(--g)}
-main{flex:1;min-width:0;padding:28px;max-width:1100px}.card{background:var(--s);border:1px solid var(--l);border-radius:10px;padding:20px;margin-bottom:16px}
-input,select,textarea{width:100%;padding:10px 12px;margin:5px 0 12px;border-radius:6px;border:1px solid var(--l);background:var(--bg);color:var(--c);font:inherit}input:focus,select:focus{outline:1px solid var(--m)}
-button{padding:9px 16px;border:1px solid var(--g);border-radius:6px;background:var(--g);color:#1a0e2a;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}button.g{background:none;color:var(--c);border-color:var(--m);margin:0 4px 6px 0}
-.scroll{overflow-x:auto;padding:4px 16px}table{width:100%;border-collapse:collapse}td,th{padding:12px 8px;text-align:left;border-bottom:1px solid var(--l);vertical-align:top}th{color:var(--m);font-size:11px;letter-spacing:.1em;text-transform:uppercase}tr:last-child td{border:0}
+/* रंग: 60% क्रीम (पन्ना) · 30% गहरा बैंगनी (header, menu, लिखावट) · 10% सुनहरा (बटन, चुना हुआ menu) */
+:root{--c60:#F6F1E9;--c30:#2A1745;--c10:#D99A1E;--line:rgba(42,23,69,.16);--soft:rgba(42,23,69,.7)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--c60);color:var(--c30);font:14px/1.55 'Plus Jakarta Sans',sans-serif}
+.brand,h2{font-family:'Playfair Display',serif;font-weight:500}.brand{font-size:21px;letter-spacing:.14em;text-transform:uppercase;color:var(--c10)}h2{font-size:26px;margin-bottom:20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:var(--c30);color:var(--c60);position:sticky;top:0;z-index:5}
+.wrap{display:flex}nav{width:220px;flex:none;padding:16px 12px;background:var(--c30);min-height:calc(100vh - 62px)}
+nav button{display:block;width:100%;text-align:left;background:none;color:var(--c60);border:0;border-radius:6px;font-weight:500;padding:9px 14px;margin:0 0 2px;opacity:.82}
+nav button.on{opacity:1;background:rgba(246,241,233,.12);box-shadow:inset 3px 0 var(--c10)}
+main{flex:1;min-width:0;padding:28px;max-width:1100px}
+.card{background:rgba(255,255,255,.6);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:16px}
+input,select,textarea{width:100%;padding:10px 12px;margin:5px 0 12px;border-radius:6px;border:1px solid rgba(42,23,69,.35);background:#fff;color:var(--c30);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--c10);outline-offset:0}
+button{padding:9px 16px;border:1px solid var(--c10);border-radius:6px;background:var(--c10);color:var(--c30);font-family:inherit;font-size:13px;font-weight:700;cursor:pointer}
+button.g{background:none;color:var(--c30);border-color:rgba(42,23,69,.4);margin:0 4px 6px 0}
+header button,header button.g{background:none;color:var(--c60);border-color:rgba(246,241,233,.55);margin:0 0 0 6px}
+.scroll{overflow-x:auto;padding:4px 16px}table{width:100%;border-collapse:collapse}td,th{padding:12px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-size:11px;letter-spacing:.1em;text-transform:uppercase}tr:last-child td{border:0}
 .chk{display:inline-flex;gap:6px;margin:0 14px 10px 0}.chk input{width:auto;margin:0}
-#msg{position:fixed;bottom:18px;right:18px;background:var(--c);color:#1a0e2a;padding:11px 18px;border-radius:6px;display:none;z-index:9}
-@media(max-width:700px){header{padding:12px}.wrap{display:block}nav{width:auto;min-height:0;display:flex;overflow-x:auto;padding:8px;border:0;border-bottom:1px solid var(--l)}nav button{width:auto;white-space:nowrap}main{padding:16px}}
+details>summary{cursor:pointer;font-weight:700}a{color:var(--c30);font-weight:700}
+.low{font-weight:800;text-decoration:underline}
+#msg{position:fixed;bottom:18px;right:18px;background:var(--c30);color:var(--c60);padding:11px 18px;border-radius:6px;display:none;z-index:9;max-width:90vw}
+@media(max-width:700px){header{padding:12px}.wrap{display:block}nav{width:auto;min-height:0;display:flex;overflow-x:auto;padding:8px}nav button{width:auto;white-space:nowrap}main{padding:16px}}
 </style></head><body>
 <div id="app"><header><div class="brand">Anaura</div><div><button class="g" id="bell">सूचना 0</button> <button class="g" id="out">Login</button></div></header><div class="wrap"><nav id="nav"></nav><main id="main"></main></div></div>
 <div id="msg"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <script>
 if(!window.supabase){document.body.innerHTML='<p style="padding:30px">Supabase library लोड नहीं हुई। इंटरनेट जाँचें और इस फ़ाइल को chat के preview में नहीं, अपने browser या hosting (/admin) पर खोलें।</p>';throw new Error('supabase missing')}
 const sb=supabase.createClient('https://lfxitfnonlnjypeebmhp.supabase.co','sb_publishable_r7-KXa7g0JzERyaHIf4r-A_47PsHnr2',{auth:{storage:sessionStorage}});
@@ -41,7 +52,7 @@ const MENU=[['home','होम',yes],['orders','Order',perm('orders','delivery')
 const KEY={coupons:['code'],message_templates:['event','channel']};
 const CRUD={cash_deposits:[['delivery_boy_id','Delivery वाला','select','delivery_boys'],['amount','दुकान को दिए ₹','number']],
 product_variants:[['product_id','Product','select','Products'],['color','रंग'],['size','Size'],['price','दाम ₹','number'],['stock','शुरुआती Stock','number'],['is_active','चालू','checkbox']],
-products:[['title','नाम'],['category_id','Category','select','categories'],['brand_id','Brand','select','brands'],['price','दाम ₹','number'],['mrp','MRP ₹','number'],['gst_percent','GST %','select',[0,5,12,18,28]],['description','जानकारी'],['main_image','Photo','file'],['is_active','चालू','checkbox'],['is_featured','Home पर आगे','checkbox']],
+products:[['title','नाम'],['category_id','Category','select','categories'],['brand_id','Brand','select','brands'],['price','दाम ₹','number'],['mrp','MRP ₹','number'],['gst_percent','GST %','select',[0,5,12,18,28]],['description','जानकारी'],['main_image','Photo (कई चुन सकते हैं, पहली मुख्य होगी)','file'],['is_active','चालू','checkbox'],['is_featured','Home पर आगे','checkbox']],
 coupons:[['code','Code (बड़े अक्षर)'],['kind','प्रकार','select',['rupees','percent']],['value','छूट','number'],['min_order','कम से कम Order ₹','number'],['expires_at','कब तक','date'],['max_uses','कितनी बार','number'],['used_count','कितनी बार चला','info'],['is_active','चालू','checkbox']],
 returns:[['order_id','Order','select','orders'],['reason','वजह'],['status','हालत','select',['requested','approved','rejected','refunded']],['refund_amount','वापसी ₹','number']],
 delivery_boys:[['name','नाम'],['phone','Phone'],['email','Email','email'],['is_active','चालू','checkbox']],
@@ -58,9 +69,9 @@ async function start(){const m=await getMe();if(!m&&(await sb.auth.getSession())
  $('nav').onclick=e=>e.target.dataset.p&&open_(e.target.dataset.p);open_('home');if(!me.guest&&!poll){tick();poll=setInterval(tick,30000)}}
 let unread=[];
 async function tick(){const m=await getMe();if(!m)return logout();me=m;
- unread=(await sb.from('notifications').select('*').eq('is_read',false).order('id',{ascending:false}).limit(30)).data||[];$('bell').textContent=''+unread.length}
+ unread=(await sb.from('notifications').select('*').eq('is_read',false).order('id',{ascending:false}).limit(30)).data||[];$('bell').textContent='सूचना '+unread.length}
 $('bell').onclick=async()=>{if(me.guest)return loginForm();$('main').innerHTML='<h2>सूचनाएँ</h2>'+(unread.map(n=>`<div class="card">${esc(n.message)}</div>`).join('')||'कोई नई सूचना नहीं');
- if(unread.length)await sb.from('notifications').update({is_read:true}).in('id',unread.map(n=>n.id));$('bell').textContent='0'};
+ if(unread.length)await sb.from('notifications').update({is_read:true}).in('id',unread.map(n=>n.id));$('bell').textContent='सूचना 0'};
 const table=(h,rows)=>`<div class="card scroll"><table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')||'<tr><td colspan="9">अभी कुछ नहीं है</td></tr>'}</table></div>`;
 function open_(p){cur=p;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.p===p));
  const t=MENU.find(m=>m[0]===p)[1];$('main').innerHTML=`<h2>${t}</h2><div id="v">लोड हो रहा है…</div>`;
@@ -71,11 +82,16 @@ function photos(p){let L=p.images||[];const save=async()=>{ok(await sb.from('Pro
  const draw=()=>{$('v').innerHTML=`<div class="card">${esc(p.title)}<input type="file" id="pf" multiple accept="image/*">${L.map((u,i)=>`<p><img src="${esc(u)}" width="90"> <button class="g" data-f="${i}">पहली बनाएँ</button><button class="g" data-x="${i}">हटाएँ</button></p>`).join('')}<button id="bk">वापस</button></div>`;
   $('pf').onchange=async e=>{for(const f of e.target.files)L.push(await up('product-images',f));save()};$('bk').onclick=()=>open_('products')};
  $('v').onclick=e=>{const{f,x}=e.target.dataset;if(f!==undefined){L.unshift(...L.splice(f,1));save()}if(x!==undefined){L.splice(x,1);save()}};draw()}
+async function squash(f){try{const b=await createImageBitmap(f),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(b.width*k));c.height=Math.max(1,Math.round(b.height*k));c.getContext('2d').drawImage(b,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/webp',.82));if(bl&&bl.type==='image/webp')return bl}catch(e){}return f}
+async function upImg(file){const bl=await squash(file),w=bl!==file;return up('product-images',bl,Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+(w?'webp':(file.name.split('.').pop()||'jpg').toLowerCase()))}
+const POOL=new Map(),DONE=new Map();
+async function addPool(files){for(const f of files){if(/\.zip$/i.test(f.name)){const z=await JSZip.loadAsync(f);for(const e of Object.values(z.files)){if(e.dir||e.name.startsWith('__MACOSX')||!/\.(jpe?g|png|webp|gif|avif)$/i.test(e.name))continue;POOL.set(e.name.split('/').pop().toLowerCase(),new File([await e.async('blob')],e.name.split('/').pop()))}}
+  else if(/^image\//.test(f.type)||/\.(jpe?g|png|webp|gif|avif)$/i.test(f.name))POOL.set(f.name.split(/[\\/]/).pop().toLowerCase(),f)}}
 function parse(t){const R=[[]];let c='',q=false;t=t.replace(/^\ufeff/,'').replace(/\r/g,'');for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x!=='"')c+=x;else if(t[i+1]==='"'){c+='"';i++}else q=false}else if(x==='"')q=true;else if(x===','||x==='\n'){R.at(-1).push(c);c='';if(x==='\n')R.push([])}else c+=x}R.at(-1).push(c);return R.filter(r=>r.some(v=>v.trim()))}
 async function invoice(o){const w=open('','_blank');if(!w)return say('Popup की अनुमति दें');const s=ok(await sb.from('site_settings').select('shop').eq('id',1).maybeSingle())?.shop||{},a=o.delivery_address||{};
  w.document.write(`<title>Invoice ${o.order_no}</title><body style="font-family:sans-serif;padding:30px"><h2>${esc(s.name||'Anaura')}</h2><p>${esc(s.address)} ${esc(s.phone)}<br>GSTIN: ${esc(s.gst)}</p><hr><p>Invoice #${o.order_no} · ${new Date(o.created_at).toLocaleDateString('hi-IN')}<br>${esc(a.name)}, ${esc(a.phone)}<br>${esc(a.address)}</p><table width="100%" border="1" cellpadding="8" style="border-collapse:collapse"><tr><th>सामान</th><th>संख्या</th><th>दाम</th></tr>${(a.order_items||[]).map(i=>`<tr><td>${esc(i.title)}</td><td>${esc(i.quantity)}</td><td>₹${esc(i.price)}</td></tr>`).join('')}</table><h3>कुल ₹${esc(o.total_amount)}</h3>`);w.document.close();w.print()}
 async function boyView(){$('nav').innerHTML='';$('bell').style.display='none';$('out').textContent='Logout';$('out').onclick=logout;
- const L=ok(await sb.rpc('my_deliveries'));$('main').innerHTML='<h2>मेरे Order</h2>'+(L.map((o,i)=>{const a=o.address||{};return `<div class="card">#${o.order_no} · ₹${esc(o.total_amount)}<br>${esc(a.name)}<br>${esc(a.address)}<p><a style="color:#d4af37" href="tel:${esc(a.phone)}">Phone करें</a> · <a style="color:#d4af37" target="_blank" href="https://maps.google.com/?q=${encodeURIComponent(a.address||'')}">रास्ता</a></p>${o.order_status==='delivered'?'पहुँच गया':`<input type="file" accept="image/*" capture="environment" id="ph${i}"><button data-ok="${i}">पहुँच गया</button> <button class="g" data-no="${i}">नहीं मिला</button>`}</div>`}).join('')||'कोई Order नहीं');
+ const L=ok(await sb.rpc('my_deliveries'));$('main').innerHTML='<h2>मेरे Order</h2>'+(L.map((o,i)=>{const a=o.address||{};return `<div class="card">#${o.order_no} · ₹${esc(o.total_amount)}<br>${esc(a.name)}<br>${esc(a.address)}<p><a href="tel:${esc(a.phone)}">Phone करें</a> · <a target="_blank" href="https://maps.google.com/?q=${encodeURIComponent(a.address||'')}">रास्ता</a></p>${o.order_status==='delivered'?'पहुँच गया':`<input type="file" accept="image/*" capture="environment" id="ph${i}"><button data-ok="${i}">पहुँच गया</button> <button class="g" data-no="${i}">नहीं मिला</button>`}</div>`}).join('')||'कोई Order नहीं');
  $('main').onclick=async e=>{const{ok:y,no}=e.target.dataset,i=y??no;if(i===undefined)return;let path=null,why=null;
   if(no!==undefined){why=prompt('वजह लिखें');if(!why)return}else{const f=$('ph'+i).files[0];if(f){path=L[i].id+'-'+Date.now();ok(await sb.storage.from('delivery-proofs').upload(path,f))}}
   ok(await sb.rpc('finish_delivery',{p_order:L[i].id,p_delivered:no===undefined,p_proof:path,p_reason:why}));say('Save हो गया');boyView()}}
@@ -89,18 +105,38 @@ async function crud(t,row){const f=CRUD[t],rows=ok(await sb.from(t==='products'?
   if(type==='pages')return `<p>${l}</p><select id="pre"><option value="">तैयार समूह चुनें</option></select>${PAGES.map(x=>`<label class="chk"><input type="checkbox" name="pg" value="${x}" ${v?.includes(x)?'checked':''}>${x}</label>`).join('')}<br>`;
   if(type==='checkbox')return `<label class="chk"><input type="checkbox" id="f_${k}" ${(row?v:k==='is_active')?'checked':''}>${l}</label><br>`;
   if(type==='select')return `<label>${l}<select id="f_${k}"><option value="">चुनें</option>${opt[k].map(o=>`<option value="${esc(o[0])}" ${String(v)===String(o[0])?'selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`;
-  return `<label>${l}<input id="f_${k}" type="${type}" ${type==='file'?'accept="image/*"':`value="${esc(type==='date'?v?.slice(0,10):v)}"`}></label>`};
+  return `<label>${l}<input id="f_${k}" type="${type}" ${type==='file'?`accept="image/*" ${t==='products'?'multiple':''}`:`value="${esc(type==='date'?v?.slice(0,10):v)}"`}></label>`};
  $('v').innerHTML=(me.guest?'<div class="card">सिर्फ़ देखने के लिए। बदलने के लिए Login करें।</div>':`<div class="card">${f.map(input).join('')}<button id="save">${row?'बदलाव save करें':'नया जोड़ें'}</button></div>`)+'<button class="g" id="dl">Excel (CSV)</button>'+table([...f.map(x=>x[1]),''],rows.map((r,i)=>`<tr>${f.map(([k])=>`<td>${esc(show(k,r[k]))}</td>`).join('')}<td>${me.guest?'':`<button class="g" data-e="${i}">बदलें</button> <button class="g" data-d="${i}">हटाएँ</button>`}</td></tr>`));
  $('dl').onclick=()=>csv(t,rows);
- if(t==='products'&&!me.guest){$('dl').insertAdjacentHTML('afterend','<button class="g" id="tp">खाली Format</button><label class="card" style="display:block">भरी हुई CSV डालें<input type="file" id="im" accept=".csv"></label>');
-  $('tp').onclick=()=>csv('product_format',[{title:'',category:'',price:'',mrp:'',discount:'',rating:'',reviews_count:'',emi:'',tag:'',description:'',main_image:'',gallery:'',stock:'',gst_percent:''}]);
-  $('im').onchange=async e=>{const [h,...L]=parse(await e.target.files[0].text()),bad=[];let n=0;const cm=Object.fromEntries(ok(await sb.from('categories').select('id,slug')).map(c=>[c.slug,c.id]));
-   for(const[i,l]of L.entries()){const d=Object.fromEntries(h.map((k,x)=>[k.trim(),l[x]?.trim()||null]));if(!d.title||!(+d.price>0)){bad.push(`लाइन ${i+2}: नाम या दाम गलत`);continue}
-    if(d.category){d.category_id=cm[d.category];if(!d.category_id){bad.push(`लाइन ${i+2}: Category '${d.category}' नहीं मिली`);continue}delete d.category}
-    if(d.gallery){d.images=d.gallery.split('|');delete d.gallery}
-    for(const k of ['price','mrp','discount','rating','reviews_count','emi','legacy_id'])if(d[k]!=null)d[k]=Number(d[k]);
-    d.stock=+d.stock||0;d.gst_percent=+d.gst_percent||0;const r=await sb.from('Products').insert(d);r.error?bad.push(`लाइन ${i+2}: ${r.error.message}`):n++}
-   await crud(t);$('v').insertAdjacentHTML('afterbegin',`<div class="card">${n} Product बने<br>${bad.map(esc).join('<br>')}</div>`)}}
+ if(t==='products'&&!me.guest){const COLS=['title','category','price','mrp','discount','rating','reviews_count','emi','tag','description','main_image','gallery','stock','gst_percent'];
+  $('dl').insertAdjacentHTML('afterend','<button class="g" id="tp">खाली CSV Format</button><button class="g" id="tx">खाली Excel Format</button><label class="card" style="display:block">1) Photos चुनें (अगर Excel में photo के नाम लिखे हैं): कई photos एक साथ या ZIP<input type="file" id="imp" accept="image/*,.zip" multiple></label><label class="card" style="display:block">या पूरा Folder चुनें<input type="file" id="impf" webkitdirectory multiple></label><p id="pc" style="margin:0 0 10px"></p><label class="card" style="display:block">2) Excel (.xlsx) या CSV फ़ाइल डालें<input type="file" id="im" accept=".xlsx,.xls,.csv"></label>');
+  for(const id of ['imp','impf'])$(id).onchange=async e=>{try{await addPool([...e.target.files]);$('pc').textContent=POOL.size+' photos तैयार हैं। अब नीचे Excel/CSV डालिए'}catch(err){say(err.message)}};
+  $('tp').onclick=()=>csv('product_format',[Object.fromEntries(COLS.map(k=>[k,'']))]);
+  $('tx').onclick=()=>{if(!window.XLSX)return say('Excel library लोड नहीं हुई, इंटरनेट जाँचें');const wb=XLSX.utils.book_new();
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([COLS]),'Products');
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['खाना','क्या लिखें'],['title','नाम (ज़रूरी)'],['category','Category का slug, जैसे shoes (Category page में देखें)'],['price','दाम सिर्फ़ संख्या में (ज़रूरी)'],['mrp / discount / emi','संख्या, चाहें तो खाली'],['tag','जैसे Best Seller'],['description','जानकारी'],['main_image','मुख्य photo का https:// link'],['gallery','बाकी photos के link, बीच में | लगाकर'],['stock','कितना माल है'],['gst_percent','0, 5, 12, 18 या 28']]),'निर्देश');
+   XLSX.writeFile(wb,'product_format.xlsx')};
+  const readRows=async f=>{if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX)throw new Error('Excel पढ़ने वाली library लोड नहीं हुई, इंटरनेट जाँचें');
+    const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:true}).map(r=>r.map(v=>String(v??''))).filter(r=>r.some(v=>v.trim()))}
+   return parse(await f.text())};
+  $('im').onchange=async e=>{const f=e.target.files[0];if(!f)return;const bad=[];let n=0;
+   try{const [h,...L]=await readRows(f);if(!h||!h.some(x=>x.trim()==='title'))throw new Error('पहली लाइन में खानों के नाम (title, price …) होने चाहिए। "खाली Format" उतारकर उसी में भरें');
+    const cm=Object.fromEntries(ok(await sb.from('categories').select('id,slug')).map(c=>[c.slug,c.id])),have=new Set(rows.map(r=>String(r.title||'').trim().toLowerCase()));
+    for(const[i,l]of L.entries()){const d=Object.fromEntries(h.map((k,x)=>[k.trim(),String(l[x]??'').trim()||null]));
+     for(const k of Object.keys(d))if(!k)delete d[k];
+     if(!d.title){bad.push(`लाइन ${i+2}: नाम खाली है`);continue}
+     if(have.has(d.title.toLowerCase())){bad.push(`लाइन ${i+2}: "${d.title}" पहले से मौजूद है, छोड़ दिया`);continue}
+     let wrong=null;for(const k of ['price','mrp','discount','rating','reviews_count','emi','legacy_id','stock','gst_percent'])if(d[k]!=null){d[k]=Number(String(d[k]).replace(/[₹,\s]/g,''));if(!isFinite(d[k]))wrong=k}
+     if(wrong){bad.push(`लाइन ${i+2}: "${wrong}" में संख्या होनी चाहिए`);continue}
+     if(!(d.price>0)){bad.push(`लाइन ${i+2}: दाम गलत या खाली`);continue}
+     if(!d.category){bad.push(`लाइन ${i+2}: Category खाली है (बिना Category का Product website पर नहीं दिखता)`);continue}
+     d.category_id=cm[d.category];if(!d.category_id){bad.push(`लाइन ${i+2}: Category '${d.category}' नहीं मिली`);continue}delete d.category
+     try{const rs=async v=>{if(!v)return null;if(/^https?:\/\//i.test(v))return v;const key=v.split(/[\\/]/).pop().trim().toLowerCase(),f=POOL.get(key);if(!f)throw new Error(`photo "${v}" चुनी हुई photos में नहीं मिली`);if(!DONE.has(key))DONE.set(key,await upImg(f));return DONE.get(key)};
+      if(d.main_image)d.main_image=await rs(d.main_image);if(d.gallery){const g=[];for(const s of d.gallery.split('|').map(x=>x.trim()).filter(Boolean))g.push(await rs(s));if(g.length){d.images=g;if(!d.main_image)d.main_image=g[0]}}delete d.gallery}
+     catch(er){bad.push(`लाइन ${i+2}: ${er.message}`);continue}
+     d.stock=d.stock||0;d.gst_percent=d.gst_percent||0;for(const k of Object.keys(d))if(d[k]===null)delete d[k];const r=await sb.from('Products').insert(d);r.error?bad.push(`लाइन ${i+2}: ${r.error.message}`):(n++,have.add(d.title.toLowerCase()))}
+   }catch(err){bad.push(err.message||String(err))}
+   e.target.value='';await crud(t);$('v').insertAdjacentHTML('afterbegin',`<div class="card">${n} Product बने<br>${bad.map(esc).join('<br>')}</div>`)}}
  $('v').onclick=async e=>{const{e:ed,d}=e.target.dataset;if(ed)crud(t,rows[ed]);if(d&&confirm('पक्का हटाना है?')){ok(await sb.from(db).delete().match(match(rows[d])));crud(t)}};
  const match=r=>Object.fromEntries((KEY[t]||['id']).map(k=>[k,r[k]]));
  if(me.guest)return;
@@ -109,7 +145,7 @@ async function crud(t,row){const f=CRUD[t],rows=ok(await sb.from(t==='products'?
   if(cp!==undefined){const{id,legacy_id,created_at,...x}=rows[cp];ok(await sb.from('Products').insert({...x,title:x.title+' (नकल)',stock:0,is_active:false}));return crud(t)}base(e)};
  if($('pre')){const pr=ok(await sb.from('role_presets').select('*'));pr.forEach((x,i)=>$('pre').add(new Option(x.name,i)));$('pre').onchange=e=>document.querySelectorAll('[name=pg]').forEach(c=>c.checked=!!pr[e.target.value]?.pages.includes(c.value))}
  $('save').onclick=async()=>{const d={};for(const [k,,type] of f){if(type==='info'||(k==='stock'&&row))continue;if(type==='pages'){d[k]=[...document.querySelectorAll('[name=pg]:checked')].map(c=>c.value);continue}const el=$('f_'+k);
-   if(type==='file'){const file=el.files[0];if(!file)continue;d[k]=await up(t==='categories'?'site-assets':'product-images',file);continue}
+   if(type==='file'){const fl=[...el.files];if(!fl.length)continue;const urls=[];for(const f of fl)urls.push(t==='products'?await upImg(f):await up('site-assets',f));d[k]=urls[0];if(t==='products'&&urls.length>1)d.images=urls;continue}
    d[k]=type==='checkbox'?el.checked:el.value.trim()||null;if(type==='email'&&d[k])d[k]=d[k].toLowerCase()}
   for(const k of ['fee','min_order','gst_percent','stock'])if(d[k]===null)d[k]=0;if(d.spent_on===null)delete d.spent_on;if(d.code)d.code=d.code.toUpperCase();
   ok(row?await sb.from(db).update(d).match(match(row)):await sb.from(db).insert(d));if(t==='returns'&&['approved','refunded'].includes(d.status))ok(await sb.from('orders').update({order_status:'returned'}).eq('id',d.order_id));say('Save हो गया');crud(t)}}
@@ -156,7 +192,7 @@ async orders(){const o=ok(await sb.from('orders').select('*').order('created_at'
  $('v').onclick=e=>{const id=e.target.dataset.inv;if(id)invoice(o.find(x=>x.id===id))};
  $('v').onchange=async e=>{if(!e.target.dataset.id&&!e.target.dataset.boy)return;const{id,boy}=e.target.dataset,r=await sb.from('orders').update(boy?{delivery_boy_id:e.target.value||null}:{order_status:e.target.value}).eq('id',boy||id);say(r.error?r.error.message:'बदल गया')}},
 async stock(){const p=ok(await sb.from('Products').select('id,title,stock,low_stock_at').order('stock'));
- $('v').innerHTML=table(['Product','Stock',''],p.map(x=>`<tr><td>${esc(x.title)}</td><td style="color:${x.stock<=x.low_stock_at?'#ff7b7b':'inherit'}">${x.stock}</td><td><button class="g" data-s="${x.id}">Stock बदलें</button> <button class="g" data-c="${x.id}">खरीद दाम</button></td></tr>`));
+ $('v').innerHTML=table(['Product','Stock',''],p.map(x=>`<tr><td>${esc(x.title)}</td><td class="${x.stock<=x.low_stock_at?'low':''}">${x.stock}${x.stock<=x.low_stock_at?' (कम)':''}</td><td><button class="g" data-s="${x.id}">Stock बदलें</button> <button class="g" data-c="${x.id}">खरीद दाम</button></td></tr>`));
  $('v').onclick=async e=>{const{s:id,c}=e.target.dataset;
   if(id){const n=parseInt(prompt('कितना जोड़ें? घटाने के लिए -5 लिखें'));const why=n&&prompt('वजह लिखें');if(!why)return;ok(await sb.rpc('adjust_stock',{p_product:id,p_variant:null,p_change:n,p_reason:why}));open_('stock')}
   if(c){const n=Number(prompt('खरीद का दाम ₹'));if(!(n>0))return;ok(await sb.from('product_costs').upsert({product_id:c,variant_id:null,cost_price:n},{onConflict:'product_id,variant_id'}));say('Save हो गया')}}},
