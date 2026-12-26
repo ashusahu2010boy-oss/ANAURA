@@ -2247,7 +2247,7 @@ body.low-battery .pcard {
 .detail-extra-section,#comparePanel,.main-footer,.ac-card,.sp-card,#cartDrawer,#wishlistDrawer,#sideMenu,.cat-heading .count-badge{
  --edge:rgba(255,255,255,.2);
  background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.2),transparent 34%),
-  linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 38%,rgba(0,0,0,.3) 100%),rgba(18,22,22,.3)!important;
+  linear-gradient(180deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 38%,rgba(0,0,0,.3) 100%),rgba(14,10,24,.46)!important;
  border:1px solid var(--edge)!important;
  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.75),inset 1.5px 0 0 rgba(255,255,255,.4),inset -1px 0 0 rgba(255,255,255,.12),
   inset 0 -1px 0 rgba(255,255,255,.14),inset 0 0 14px -2px rgba(255,255,255,.2),inset 0 -12px 18px -12px rgba(0,0,0,.4),
@@ -2271,8 +2271,40 @@ body.low-battery .pcard {
 .ai-btn:active{transform:scale(.96)}.ai-prod{margin:0 0 14px}.ai-prod input{width:100%;margin:8px 0;padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;font:inherit}
 #aiProdA,.ai-ans{font-size:13px;line-height:1.7;margin-top:8px;white-space:pre-wrap;color:#faf6ef}
 .ai-item{display:flex;gap:10px;align-items:center;padding:8px;margin-top:8px;border-radius:12px;background:rgba(255,255,255,.06);cursor:pointer}.ai-item img{width:44px;height:44px;object-fit:cover;border-radius:8px}
-#loginModal{position:fixed;inset:0;z-index:100020;background:rgba(10,5,20,.7);display:none;align-items:center;justify-content:center;padding:18px}#loginModal.open{display:flex}
-#loginModal .glass-box{max-width:340px;width:100%;padding:26px;text-align:center}#loginModal button{margin-top:14px}
+
+/* पीछे के frames चमकीले हों तब भी लिखा साफ़ पढ़ा जाए */
+#bgVideoOverlay{background:linear-gradient(180deg,rgba(14,6,26,.5),rgba(14,6,26,.58) 50%,rgba(14,6,26,.66))!important}
+.shoes-hero{background:#1a0e2a!important}.shoes-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,12,32,.3),rgba(20,12,32,.08) 45%,rgba(20,12,32,.5));pointer-events:none}
+.shoes-hero-text{z-index:2}
+/* हर Category का डिब्बा गहरा, ताकि पीछे के चमकीले frames से पूरा सफ़ेद न दिखे */
+html body .mr-shell{background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.14),transparent 34%),linear-gradient(180deg,rgba(255,255,255,.07),rgba(0,0,0,.3)),rgba(14,10,24,.62)!important}
+/* फ़ोन पर product card बड़े दिखें */
+@media(max-width:760px){html body .mr-stage{height:500px!important}}
+/* नीति के पन्ने Login के डिब्बे के ऊपर खुलें */
+#sitePage{z-index:100040!important}
+/* Login का डिब्बा */
+#loginModal{position:fixed;inset:0;z-index:100020;background:rgba(10,5,20,.72);display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}#loginModal.open{display:flex}
+#loginModal .lm-box{position:relative;width:100%;max-width:380px;padding:28px 24px 22px;border-radius:26px}
+#loginModal h3{font-family:'Playfair Display',serif;font-size:24px;margin:0 0 4px;color:#faf6ef}#loginModal .lm-sub{font-size:13px;color:#d9cce6;margin:0 0 16px}
+#loginModal input{width:100%;padding:13px 14px;margin:0 0 10px;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(0,0,0,.35);color:#faf6ef;font:inherit;font-size:15px}
+#loginModal input::placeholder{color:rgba(250,246,239,.55)}#loginModal input:focus{outline:1px solid #f5d76e}
+#loginModal .lm-main{width:100%;padding:13px;border-radius:12px;border:0!important;background:linear-gradient(135deg,#f5d76e,#d4af37)!important;color:#1a0e2a;font-weight:700;font-size:15px;cursor:pointer;margin-top:2px}
+#loginModal .lm-link{background:none!important;border:0!important;color:#f5d76e;font-size:13px;cursor:pointer;padding:10px 0 2px;width:100%;text-align:center}
+#loginModal .lm-or{display:flex;align-items:center;gap:10px;color:#d9cce6;font-size:12px;margin:8px 0}#loginModal .lm-or:before,#loginModal .lm-or:after{content:"";flex:1;height:1px;background:rgba(255,255,255,.22)}
+#loginModal .lm-google{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.35)!important;background:rgba(255,255,255,.08)!important;color:#faf6ef;font-weight:600;font-size:14px;cursor:pointer}
+#loginModal .lm-legal{font-size:12px;line-height:1.6;color:#d9cce6;text-align:center;margin:16px 0 0}#loginModal .lm-legal a{color:#5aaaff;cursor:pointer;text-decoration:underline}
+#loginModal .lm-msg{font-size:13px;min-height:18px;margin:0 0 8px;color:#f5d76e}#loginModal .lm-x{position:absolute;top:10px;right:14px;background:none!important;border:0!important;color:#faf6ef;font-size:26px;cursor:pointer;line-height:1}
+/* मेरे Orders */
+#myOrders{position:fixed;inset:0;z-index:100015;background:#1a0e2a;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch}#myOrders.open{display:block}
+#myOrders .mo-wrap{max-width:640px;margin:0 auto;padding:16px 16px 60px}#myOrders .mo-bar{display:flex;align-items:center;gap:12px;margin-bottom:16px;color:#faf6ef}
+#myOrders .mo-bar button{padding:8px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35)!important;background:none!important;color:#faf6ef;cursor:pointer}
+#myOrders .mo-card{padding:16px;border-radius:20px;margin-bottom:14px;color:#faf6ef}#myOrders .mo-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:#d9cce6}
+#myOrders .mo-item{display:flex;gap:10px;align-items:center;margin:10px 0}#myOrders .mo-item img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+#myOrders .mo-steps{display:flex;margin:14px 0 6px}#myOrders .mo-st{flex:1;text-align:center;font-size:11px;color:rgba(250,246,239,.5);position:relative;padding-top:18px}
+#myOrders .mo-st:before{content:"";position:absolute;top:4px;left:50%;width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.25);transform:translateX(-50%)}
+#myOrders .mo-st:after{content:"";position:absolute;top:8px;left:-50%;width:100%;height:2px;background:rgba(255,255,255,.2);z-index:-1}#myOrders .mo-st:first-child:after{display:none}
+#myOrders .mo-st.on{color:#f5d76e}#myOrders .mo-st.on:before{background:#f5d76e;box-shadow:0 0 8px #f5d76e}#myOrders .mo-st.on:after{background:#f5d76e}
+#myOrders .mo-now{font-weight:700;color:#f5d76e;margin-top:4px}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,900&family=Urbanist:wght@600;700&display=swap" rel="stylesheet">
 <style id="lumora-hero-css">
@@ -5224,7 +5256,7 @@ function resize(S){
  S.W=W;S.H=H;S.aspect=W/H;if(S.pu)S.pu.aspect.value=S.aspect;
  S.r.setPixelRatio(dpr);S.r.setSize(W,H,false);if(S.rt)S.rt.setSize(Math.round(W*dpr),Math.round(H*dpr));
  S.cam.aspect=W/H;S.cam.position.set(0,0,H/2/Math.tan(15*DEG));S.cam.updateProjectionMatrix();
- S.CW=Math.min(S.cfg.cw(W,H)*(S.mobile?1.22:1.1),W*.78);S.ox=(S.cfg.ov&&W>760)?S.cfg.ox:0;
+ S.CW=Math.min(S.cfg.cw(W,H)*(S.mobile?1.4:1.1),W*.9);S.ox=(S.cfg.ov&&W>760)?S.cfg.ox:0;
 }
 
 function bindInput(S){
@@ -5597,7 +5629,7 @@ ${COD?`<div class="ac-opt ${payment==='cod'?'on':''}" data-p="cod"><div><b>क�
   throw new Error('orders टेबल का स्ट्रक्चर मेल नहीं खा रहा');
  }
  const PAYURL='https://lfxitfnonlnjypeebmhp.supabase.co/functions/v1/pay',PKEY='sb_publishable_r7-KXa7g0JzERyaHIf4r-A_47PsHnr2';
-  const pcall=b=>fetch(PAYURL,{method:'POST',headers:{'Content-Type':'application/json',apikey:PKEY},body:JSON.stringify(b)}).then(r=>r.json());
+  const pcall=b=>fetch(PAYURL,{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:PKEY},window.__anauraToken&&window.__anauraToken()?{Authorization:'Bearer '+window.__anauraToken()}:{}),body:JSON.stringify(b)}).then(r=>r.json());
   const lrz=()=>window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const x=document.createElement('script');x.src='https://checkout.razorpay.com/v1/checkout.js';x.onload=ok;x.onerror=()=>no(new Error('भुगतान की सुविधा लोड नहीं हुई'));document.head.appendChild(x)});
   async function payOnline(ref,payload){
    popState('<div class="ac-spin"></div><h2>भुगतान तैयार हो रहा है…</h2><p>कृपया पेज बंद न करें।</p>');
@@ -5617,7 +5649,7 @@ ${COD?`<div class="ac-opt ${payment==='cod'?'on':''}" data-p="cod"><div><b>क�
     if(fromCart){try{cart=[];saveCart&&saveCart();renderCart&&renderCart()}catch(e){}}
     popState(`<div class="ac-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>भुगतान सफल हो गया!</h2><p>धन्यवाद ${esc(addr.name.split(' ')[0])}! आपका ऑर्डर हमें मिल गया है।</p><span class="ac-ref">#${r.order_no}</span><p style="margin-top:14px;font-size:12px;opacity:.7">आपको होम स्क्रीन पर ले जाया जा रहा है…</p>`);
     try{fireworks($('acFire'),2400)}catch(e){}try{triggerConfetti();setTimeout(triggerConfetti,500)}catch(e){}
-    setTimeout(()=>{busy=false;goHome()},3300);
+    try{window.dispatchEvent(new Event('anaura-order-placed'))}catch(e){}setTimeout(()=>{busy=false;goHome()},3300);
    }catch(e){
     busy=false;
     if(r&&r.rzp_order_id&&!e.paid&&!done){try{await pcall({action:'cancel',razorpay_order_id:r.rzp_order_id})}catch(x){}}
@@ -5642,7 +5674,7 @@ ${COD?`<div class="ac-opt ${payment==='cod'?'on':''}" data-p="cod"><div><b>क�
    if(fromCart){try{cart=[];saveCart&&saveCart();renderCart&&renderCart()}catch(e){}}
    popState(`<div class="ac-check"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h2>ऑर्डर सफल हो गया!</h2><p>धन्यवाद ${esc(addr.name.split(' ')[0])}! आपका ऑर्डर हमें मिल गया है।</p><span class="ac-ref">${ref}</span><p style="margin-top:14px;font-size:12px;opacity:.7">आपको होम स्क्रीन पर ले जाया जा रहा है…</p>`);
    try{fireworks($('acFire'),2400)}catch(e){}try{triggerConfetti();setTimeout(triggerConfetti,500)}catch(e){}
-   setTimeout(()=>{busy=false;goHome()},3300);
+   try{window.dispatchEvent(new Event('anaura-order-placed'))}catch(e){}setTimeout(()=>{busy=false;goHome()},3300);
   }catch(e){
    clearTimeout(to);busy=false;
    const msg=e.name==='AbortError'?'इंटरनेट धीमा है, ऑर्डर नहीं पहुँचा।':'ऑर्डर सेव नहीं हो पाया।';
@@ -5694,6 +5726,8 @@ ${COD?`<div class="ac-opt ${payment==='cod'?'on':''}" data-p="cod"><div><b>क�
 <aside id="sideMenu" aria-hidden="true">
  <div class="sm-head"><div class="sm-brand"><img id="smLogo" src="https://files.catbox.moe/t834a6.jpeg" alt=""><div><b id="smName">Anaura</b><small id="smTag">Premium Store</small></div></div><button class="sm-x" onclick="closeSideMenu()" aria-label="बंद करें">×</button></div>
  <nav class="sm-list">
+ <button class="sm-item" id="smLogin"><i data-lucide="user"></i><span><b id="smLoginT">Login / नया खाता</b><small id="smLoginS">Email या Google से</small></span></button>
+ <button class="sm-item" id="smOrders"><i data-lucide="package"></i><span><b>मेरे Orders</b><small>Order की हालत देखें</small></span></button>
   <button class="sm-item" onclick="openSitePage('about')"><i data-lucide="info"></i><span><b>हमारे बारे में</b><small>About Us</small></span></button>
   <button class="sm-item" onclick="openSitePage('brand')"><i data-lucide="gem"></i><span><b>ब्रांड की जानकारी</b><small>Brand Details</small></span></button>
   <button class="sm-item" onclick="openSitePage('contact')"><i data-lucide="phone-call"></i><span><b>संपर्क करें</b><small>Contact Us</small></span></button>
@@ -6126,16 +6160,55 @@ ${COD?`<div class="ac-opt ${payment==='cod'?'on':''}" data-p="cod"><div><b>क�
   ai({mode:'product',question:q,product_id:currentProduct.id}).then(function(d){o.textContent=d.off?OFF:d.error?FAIL:d.answer||''}).catch(function(){o.textContent=FAIL})}
  g('aiProdGo').onclick=ask;g('aiProdQ').onkeydown=function(e){if(e.key==='Enter')ask()};
  var op=window.openProductPage;window.openProductPage=function(){g('aiProdA').textContent='';g('aiProdQ').value='';g('aiProdForm').style.display='none';return op.apply(this,arguments)};
- /* Google Login */
- var sb=window.supabase&&supabase.createClient(B,K),m=document.createElement('div');m.id='loginModal';
- m.innerHTML='<div class="glass-box"><h3 id="lmT" style="margin-bottom:6px"></h3><p id="lmP" style="font-size:13px"></p><button type="button" class="ai-btn" id="lmGo" style="margin-left:0;padding:11px 20px;font-size:14px"></button><br><button type="button" class="ai-btn" id="lmX" style="margin-left:0">बंद करें</button></div>';document.body.appendChild(m);
- var user=null;function paint(){g('loginBtn').textContent=user?'Logout':'Login'}
- if(sb)sb.auth.getSession().then(function(r){user=r.data.session&&r.data.session.user;paint()});
- g('loginBtn').onclick=function(){g('lmT').textContent=user?'Logout':'Login करें';g('lmP').textContent=user?(user.email||''):'Google से आसानी से Login करें';g('lmGo').textContent=user?'Logout':'Google से Login';m.classList.add('open')};
- g('lmX').onclick=function(){m.classList.remove('open')};m.onclick=function(e){if(e.target===m)m.classList.remove('open')};
- g('lmGo').onclick=function(){if(!sb){g('lmP').textContent='अभी Login उपलब्ध नहीं है';return}
-  if(user){sb.auth.signOut().then(function(){user=null;paint();m.classList.remove('open')})}
-  else sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(function(r){if(r.error)g('lmP').textContent='Login नहीं हो सका'})};
+ /* Login: Email + Google, खरीदने से पहले Login, मेरे Orders */
+ var sb=window.supabase&&supabase.createClient(B,K),user=null,token=null,pending=null,mode='in',E=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})};
+ window.__anauraToken=function(){return token};
+ var sf=window.sbFetch;if(sf)window.sbFetch=function(p,o){o=o||{};if(token)o=Object.assign({},o,{headers:Object.assign({},o.headers||{},{Authorization:'Bearer '+token})});return sf(p,o)};
+ var m=document.createElement('div');m.id='loginModal';m.innerHTML='<div class="lm-box glass-box"><button type="button" class="lm-x" id="lmX" aria-label="बंद करें">×</button><h3 id="lmT"></h3><p class="lm-sub" id="lmS"></p><div id="lmForm"><input id="lmE" type="email" placeholder="Email" autocomplete="email"><input id="lmP" type="password" placeholder="Password" autocomplete="current-password"><p class="lm-msg" id="lmMsg"></p><button type="button" class="lm-main" id="lmGo"></button><button type="button" class="lm-link" id="lmSw"></button><div class="lm-or"><span>या</span></div><button type="button" class="lm-google" id="lmG"><svg width="18" height="18" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.5-4.1 7-10.2 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 010-9.4l-7.9-6.1a24 24 0 000 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg>Google से Login</button></div><div id="lmAcct" style="display:none"><button type="button" class="lm-main" id="lmOrd">मेरे Orders</button><button type="button" class="lm-link" id="lmOut">Logout</button></div><p class="lm-legal">जारी रखकर आप हमारी <a id="lmPriv">गोपनीयता नीति</a> और <a id="lmTerm">नियम व शर्तों</a> से सहमत हैं</p></div>';document.body.appendChild(m);
+ function paint(){g('loginBtn').textContent=user?'खाता':'Login';g('smLoginT').textContent=user?'मेरा खाता':'Login / नया खाता';g('smLoginS').textContent=user?(user.email||''):'Email या Google से'}
+ function setSess(s){user=s&&s.user||null;token=s&&s.access_token||null;paint()}
+ function view(){var inn=mode==='in';g('lmT').textContent=user?'मेरा खाता':(inn?'Login करें':'नया खाता बनाएँ');g('lmS').textContent=user?(user.email||''):(inn?'अपना Email और Password डालें':'Email और नया Password चुनें (कम से कम 6 अक्षर)');
+  g('lmForm').style.display=user?'none':'block';g('lmAcct').style.display=user?'block':'none';g('lmGo').textContent=inn?'Login':'खाता बनाएँ';g('lmSw').textContent=inn?'नया खाता बनाएँ':'पहले से खाता है? Login करें';g('lmP').autocomplete=inn?'current-password':'new-password';g('lmMsg').textContent=''}
+ function openLogin(why){if(why!=='buy'){pending=why==='orders'?openOrders:null;try{sessionStorage.removeItem('anaura_pending')}catch(e){}}mode='in';view();m.classList.add('open')}
+ function closeLogin(){m.classList.remove('open')}
+ function done(){closeLogin();var p=pending;pending=null;if(p)setTimeout(p,150)}
+ function say(t){g('lmMsg').textContent=t}
+ function nice(e){var t=String(e&&e.message||e);if(/Invalid login/i.test(t))return 'Email या Password गलत है';if(/not confirmed/i.test(t))return 'पहले अपनी Email की पुष्टि करें (आपको mail भेजी गई है)';if(/already registered|already been/i.test(t))return 'इस Email से खाता पहले से है, Login करें';if(/at least|weak|short/i.test(t))return 'Password कम से कम 6 अक्षर का रखें';if(/rate|too many/i.test(t))return 'बहुत कोशिशें हो गईं, थोड़ी देर बाद आज़माएँ';return 'अभी नहीं हो सका, दोबारा कोशिश करें'}
+ g('lmGo').onclick=async function(){if(!sb)return say('अभी Login उपलब्ध नहीं है');var em=g('lmE').value.trim().toLowerCase(),pw=g('lmP').value;if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em))return say('सही Email डालें');if(pw.length<6)return say('Password कम से कम 6 अक्षर का हो');
+  say('कृपया रुकिए…');var r=mode==='in'?await sb.auth.signInWithPassword({email:em,password:pw}):await sb.auth.signUp({email:em,password:pw,options:{emailRedirectTo:location.origin+location.pathname}});
+  if(r.error)return say(nice(r.error));if(r.data&&r.data.session){setSess(r.data.session);view();done()}else say('आपकी Email पर एक link भेजी गई है। उसे दबाकर पुष्टि करें, फिर Login करें')};
+ g('lmSw').onclick=function(){mode=mode==='in'?'up':'in';view()};
+ g('lmG').onclick=function(){if(!sb)return say('अभी Login उपलब्ध नहीं है');sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(function(r){if(r&&r.error)say('Google से Login नहीं हो सका')})};
+ g('lmX').onclick=closeLogin;m.onclick=function(e){if(e.target===m)closeLogin()};
+ g('lmPriv').onclick=function(){openSitePage('privacy')};g('lmTerm').onclick=function(){openSitePage('terms')};
+ g('lmOut').onclick=function(){sb.auth.signOut().then(function(){setSess(null);closeLogin();closeOrders()})};
+ g('lmOrd').onclick=function(){closeLogin();openOrders()};
+ g('loginBtn').onclick=function(){openLogin('menu')};g('smLogin').onclick=function(){if(window.closeSideMenu)closeSideMenu();openLogin('menu')};
+ g('smOrders').onclick=function(){if(window.closeSideMenu)closeSideMenu();openOrders()};
+ /* खरीदने से पहले Login (Login हो तो दोबारा नहीं पूछता) */
+ var oc=window.openAnauraCheckout;
+ window.openAnauraCheckout=function(list,cartFlag){if(user||!sb)return oc.apply(this,arguments);
+  try{sessionStorage.setItem('anaura_pending',JSON.stringify({t:Date.now(),cart:!!cartFlag,items:list.map(function(x){return{id:x.product.id,qty:x.qty}})}))}catch(e){}
+  pending=function(){oc(list,cartFlag)};openLogin('buy')};
+ function resume(){if(!user)return;try{var p=JSON.parse(sessionStorage.getItem('anaura_pending')||'null');sessionStorage.removeItem('anaura_pending');if(!p||Date.now()-p.t>9e5)return;
+  var l=p.items.map(function(x){return{product:productsData.find(function(q){return q.id===Number(x.id)}),qty:x.qty}}).filter(function(x){return x.product});if(l.length)oc(l,p.cart)}catch(e){}}
+ /* मेरे Orders */
+ var ST=[['pending','Order मिला'],['preparing','तैयार हो रहा'],['shipped','निकल गया'],['delivered','पहुँच गया']],NOW={pending:'आपका Order हमें मिल गया है',preparing:'आपका Order तैयार हो रहा है',shipped:'आपका Order निकल गया है, जल्द पहुँचेगा',delivered:'आपका Order पहुँच गया। धन्यवाद!',cancelled:'यह Order रद्द हो गया',returned:'यह Order वापस आ गया'},oo=document.createElement('div'),tm=null;
+ oo.id='myOrders';oo.innerHTML='<div class="mo-wrap"><div class="mo-bar"><button type="button" id="moBack">← वापस</button><h3 style="margin:0">मेरे Orders</h3></div><div id="moList"></div></div>';document.body.appendChild(oo);
+ g('moBack').onclick=closeOrders;
+ function closeOrders(){oo.classList.remove('open');clearInterval(tm);tm=null}
+ function paintOrders(rows){var h='';rows.forEach(function(o){var a=o.delivery_address||{},it=(a.order_items||[]).map(function(x){return '<div class="mo-item">'+(x.image?'<img src="'+E(x.image)+'" alt="">':'')+'<div>'+E(x.title)+' × '+E(x.quantity)+'</div></div>'}).join(''),k=ST.findIndex(function(z){return z[0]===o.order_status}),bad=o.order_status==='cancelled'||o.order_status==='returned';
+   h+='<div class="mo-card glass-box"><div class="mo-top"><b>Order #'+E(o.order_no)+'</b><span>'+new Date(o.created_at).toLocaleDateString('hi-IN')+'</span></div>'+it+
+   (bad?'':'<div class="mo-steps">'+ST.map(function(z,i){return '<div class="mo-st'+(i<=k?' on':'')+'">'+z[1]+'</div>'}).join('')+'</div>')+
+   '<div class="mo-now">'+E(NOW[o.order_status]||o.order_status)+'</div><div class="mo-top" style="margin-top:8px"><span>'+(o.payment_method==='online'?'ऑनलाइन भुगतान ('+(o.payment_status==='paid'?'हो गया':'बाकी')+')':'कैश ऑन डिलीवरी')+'</span><b>₹'+Number(o.total_amount||0).toLocaleString('en-IN')+'</b></div></div>'});
+  g('moList').innerHTML=h||'<p style="color:#d9cce6">अभी कोई Order नहीं है।</p>'}
+ function loadOrders(){window.sbFetch('/rest/v1/orders?select=order_no,created_at,total_amount,payment_method,payment_status,order_status,delivery_address&order=created_at.desc&limit=50').then(function(r){return r.json()}).then(function(d){if(Array.isArray(d))paintOrders(d);else g('moList').textContent='Order अभी नहीं दिख सके'}).catch(function(){g('moList').textContent='Order अभी नहीं दिख सके'})}
+ function openOrders(){if(!user){pending=openOrders;mode='in';view();m.classList.add('open');return}g('moList').textContent='लोड हो रहा है…';oo.classList.add('open');loadOrders();clearInterval(tm);tm=setInterval(loadOrders,30000)}
+ window.openMyOrders=openOrders;
+ /* ऑर्डर होते ही "मेरे Orders" में दिखे */
+ window.addEventListener('anaura-order-placed',function(){if(oo.classList.contains('open'))loadOrders()});
+ view();paint();
+ if(sb){sb.auth.getSession().then(function(r){setSess(r.data.session);resume()});sb.auth.onAuthStateChange(function(ev,s){setSess(s)})}
 })();
 </script>
 <script id="lumora-hero-js">
