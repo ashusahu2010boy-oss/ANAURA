@@ -40,7 +40,15 @@ Deno.serve(async (req) => {
       const { data: ss } = await svc.from("site_settings").select("content").eq("id", 1).maybeSingle();
       const c = (ss?.content ?? {}) as Record<string, string>;
       const fee = a.delivery_option === "express" ? Number(c.delivery_express_fee ?? 99) : Number(c.delivery_standard_fee ?? 0);
-      const ins = await svc.from("orders").insert({ subtotal: Number(o.subtotal) || 1, total_amount: 1, payment_method: "online", payment_status: "pending", order_status: "pending", expected_delivery: o.expected_delivery, delivery_address: a }).select("id,order_no").single();
+      // Login वाला ग्राहक हो तो उसकी पहचान (token से, browser की बात पर भरोसा नहीं)
+      let uid: string | null = null, mail: string | null = null;
+      const auth = req.headers.get("Authorization") ?? "";
+      if (auth.startsWith("Bearer ")) {
+        const uc = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_ANON_KEY")!, { global: { headers: { Authorization: auth } } });
+        const { data: { user } } = await uc.auth.getUser();
+        if (user) { uid = user.id; mail = user.email?.toLowerCase() ?? null; }
+      }
+      const ins = await svc.from("orders").insert({ user_id: uid, customer_email: mail, subtotal: Number(o.subtotal) || 1, total_amount: 1, payment_method: "online", payment_status: "pending", order_status: "pending", expected_delivery: o.expected_delivery, delivery_address: a }).select("id,order_no").single();
       if (ins.error || !ins.data) return J({ error: 1, message: String(ins.error?.message ?? "ऑर्डर नहीं बन सका").slice(0, 150) }, 400);
       const ord = ins.data;
       const kill = (m: string) => svc.from("orders").update({ order_status: "cancelled" }).eq("id", ord.id).then(() => J({ error: 1, message: m }, 400));
