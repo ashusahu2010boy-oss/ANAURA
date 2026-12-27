@@ -148,6 +148,9 @@ async function crud(t,row){const f=CRUD[t],rows=ok(await sb.from(t==='products'?
    if(type==='file'){const fl=[...el.files];if(!fl.length)continue;const urls=[];for(const f of fl)urls.push(t==='products'?await upImg(f):await up('site-assets',f));d[k]=urls[0];if(t==='products'&&urls.length>1)d.images=urls;continue}
    d[k]=type==='checkbox'?el.checked:el.value.trim()||null;if(type==='email'&&d[k])d[k]=d[k].toLowerCase()}
   for(const k of ['fee','min_order','gst_percent','stock'])if(d[k]===null)d[k]=0;if(d.spent_on===null)delete d.spent_on;if(d.code)d.code=d.code.toUpperCase();
+  const REQ={products:['title','price'],categories:['name','slug'],brands:['name'],coupons:['code','value'],delivery_boys:['name','phone'],expenses:['category','amount'],delivery_zones:['name'],admins:['email']};
+  for(const k of REQ[t]||[])if(d[k]===null||d[k]===undefined||d[k]===''||(['price','value','amount'].includes(k)&&!(Number(d[k])>0)))return say(`"${f.find(x=>x[0]===k)[1]}" भरना ज़रूरी है`);
+  if(t==='products'&&!row&&!d.category_id)return say('Category चुनिए, वरना Product website पर नहीं दिखेगा');
   ok(row?await sb.from(db).update(d).match(match(row)):await sb.from(db).insert(d));if(t==='returns'&&['approved','refunded'].includes(d.status))ok(await sb.from('orders').update({order_status:'returned'}).eq('id',d.order_id));say('Save हो गया');crud(t)}}
 const ST={pending:'बाकी',preparing:'तैयार हो रहा',shipped:'निकल गया',delivered:'पहुँच गया',returned:'वापस',cancelled:'रद्द'};
 const VIEWS={
