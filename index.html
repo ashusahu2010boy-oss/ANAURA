@@ -2616,7 +2616,7 @@ html body .mr-shell{background:radial-gradient(circle at 12% 8%,rgba(255,255,255
         <div class="flex items-center gap-3 justify-center lg:justify-start flex-wrap">
           <div class="flex items-center gap-2 px-4 py-2 rounded-full" style="background: rgba(20,12,32,0.55); border: 1px solid rgba(212,175,55,0.35);">
             <div class="w-1.5 h-1.5 rounded-full animate-pulse" style="background:#22c55e;"></div>
-            <span class="text-[10px] text-cream-soft font-medium tracking-widest uppercase">48 Products</span>
+            <span id="prodCountLbl" class="text-[10px] text-cream-soft font-medium tracking-widest uppercase">Products</span>
           </div>
         </div>
       </div>
@@ -5559,7 +5559,7 @@ body.page-over #mainStorePage,body.page-over footer,body.page-over #productDetai
 <div class="ac-actions"><button class="ac-btn ghost" onclick="acBack()">← पीछे</button><button class="ac-btn" onclick="acNextDelivery()">आगे बढ़ें →</button></div>`;
    st.querySelectorAll('.ac-opt').forEach(o=>o.onclick=()=>{delivery=o.dataset.d;show()});
   }else{
-   const ONLINE=!!(PAYS.upi||PAYS.card),COD=PAYS.cod!==false;if(!ONLINE&&payment==='online')payment='cod';if(!COD&&ONLINE)payment='online';
+   const ONLINE=PAYS.online!==false,COD=PAYS.cod!==false;if(!ONLINE&&payment==='online')payment='cod';if(!COD&&ONLINE)payment='online';
     st.innerHTML=`<h3>भुगतान का तरीका</h3>
 ${ONLINE?`<div class="ac-opt ${payment==='online'?'on':''}" data-p="online"><div><b>ऑनलाइन भुगतान</b><small>UPI, Card, Netbanking</small></div><span class="px">${money(total())}</span></div>`:''}
 ${COD?`<div class="ac-opt ${payment==='cod'?'on':''}" data-p="cod"><div><b>कैश ऑन डिलीवरी</b><small>सामान मिलने पर भुगतान करें</small></div><span class="px">${money(total())}</span></div>`:''}
@@ -5726,6 +5726,7 @@ ${COD?`<div class="ac-opt ${payment==='cod'?'on':''}" data-p="cod"><div><b>क�
 <aside id="sideMenu" aria-hidden="true">
  <div class="sm-head"><div class="sm-brand"><img id="smLogo" src="https://files.catbox.moe/t834a6.jpeg" alt=""><div><b id="smName">Anaura</b><small id="smTag">Premium Store</small></div></div><button class="sm-x" onclick="closeSideMenu()" aria-label="बंद करें">×</button></div>
  <nav class="sm-list">
+ <button class="sm-item" id="smAI"><i data-lucide="sparkles"></i><span><b>AI से पूछें</b><small>कुछ भी खोजें या पूछें</small></span></button>
  <button class="sm-item" id="smLogin"><i data-lucide="user"></i><span><b id="smLoginT">Login / नया खाता</b><small id="smLoginS">Email या Google से</small></span></button>
  <button class="sm-item" id="smOrders"><i data-lucide="package"></i><span><b>मेरे Orders</b><small>Order की हालत देखें</small></span></button>
   <button class="sm-item" onclick="openSitePage('about')"><i data-lucide="info"></i><span><b>हमारे बारे में</b><small>About Us</small></span></button>
@@ -6207,6 +6208,8 @@ ${COD?`<div class="ac-opt ${payment==='cod'?'on':''}" data-p="cod"><div><b>क�
  window.openMyOrders=openOrders;
  /* ऑर्डर होते ही "मेरे Orders" में दिखे */
  window.addEventListener('anaura-order-placed',function(){if(oo.classList.contains('open'))loadOrders()});
+ g('smAI').onclick=function(){if(window.closeSideMenu)closeSideMenu();if(window.openSearch)openSearch();setTimeout(function(){var i=g('searchInput');if(i){i.placeholder='AI से कुछ भी पूछें…';i.focus()}},350)};
+ var pc=document.getElementById('prodCountLbl');if(pc)pc.textContent=productsData.length+' Products';
  view();paint();
  if(sb){sb.auth.getSession().then(function(r){setSess(r.data.session);resume()});sb.auth.onAuthStateChange(function(ev,s){setSess(s)})}
 })();
