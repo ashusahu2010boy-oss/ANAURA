@@ -2721,14 +2721,14 @@ const categories = [
 (function(){try{
  var B='https://lfxitfnonlnjypeebmhp.supabase.co',K='sb_publishable_r7-KXa7g0JzERyaHIf4r-A_47PsHnr2';
  function get(u){var x=new XMLHttpRequest();x.open('GET',B+'/rest/v1/'+u,false);x.setRequestHeader('apikey',K);x.send();if(x.status!==200)throw 0;return JSON.parse(x.responseText)}
- var cs=get('categories?select=slug,name,is_active,display_order&order=display_order'),ps=get('Products?select=*,categories(slug)&order=legacy_id');
+ var cs=get('categories?select=slug,name,is_active,display_order&order=display_order'),ps;try{ps=get('Products?select=*,categories(slug),brands(name),product_variants(color,size,is_active)&order=legacy_id')}catch(e){ps=get('Products?select=*,categories(slug)&order=legacy_id')};
  if(!ps.length)return;
  var fmt=function(n){return Number(n).toLocaleString('en-IN')},act={};
  cs.forEach(function(c){if(c.is_active!==false)act[c.slug]=c});
  var list=ps.filter(function(p){return p.categories&&act[p.categories.slug]}).map(function(p){
   var g=(Array.isArray(p.images)&&p.images.length?p.images:[p.main_image]).filter(Boolean),off=p.mrp>p.price?Math.round((p.mrp-p.price)/p.mrp*100):0;
   return{id:p.legacy_id!=null?p.legacy_id:parseInt(p.id.slice(0,8),16),category:p.categories.slug,title:p.title,price:fmt(p.price),mrp:fmt(p.mrp||p.price),
-   rating:p.rating||0,reviews:p.reviews_count||0,discount:p.discount!=null?p.discount:off,emi:p.emi?fmt(p.emi):'',tag:p.tag||'',mainImg:p.main_image||g[0],desc:p.description||'',gallery:g}});
+   rating:p.rating||0,reviews:p.reviews_count||0,discount:p.discount!=null?p.discount:off,emi:p.emi?fmt(p.emi):'',tag:p.tag||'',mainImg:p.main_image||g[0],desc:p.description||'',gallery:g,specs:(p.specs&&typeof p.specs==='object'&&!Array.isArray(p.specs))?p.specs:{},highlights:Array.isArray(p.highlights)?p.highlights:[],brand:(p.brands&&p.brands.name)||'',weight:p.weight_grams||0,dimensions:p.dimensions||'',variants:(p.product_variants||[]).filter(function(v){return v.is_active!==false})}});
  if(!list.length)return;
  productsData.splice.apply(productsData,[0,productsData.length].concat(list));
  var used={};list.forEach(function(p){used[p.category]=1});
@@ -4237,7 +4237,8 @@ function openProductPage(id) {
            onerror="this.src='https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?w=200&auto=format&fit=crop&q=80'">
     </div>`).join('');
 
-  const options = CATEGORY_OPTIONS[p.category] || [];
+  const vs = p.variants || [], uniq = k => [...new Set(vs.map(v => String(v[k] || '').replace(/['"<>\\`$]/g, '').trim()).filter(Boolean))];
+  const options = [{ label: 'रंग चुनें', key: 'color', values: uniq('color') }, { label: 'Size चुनें', key: 'size', values: uniq('size') }].filter(o => o.values.length);
   document.getElementById('detailOptionsContainer').innerHTML = options.map(opt => `
     <div class="detail-section-label">${opt.label}</div>
     <div class="detail-options-row" data-key="${opt.key}">
@@ -4377,15 +4378,15 @@ function renderDetailExtras(p) {
       <div class="reviews-list" id="reviewsListContainer"><div class="reviews-empty"><p>Reviews लोड हो रही हैं…</p></div></div>
     </div>
 
-    <div class="detail-extra-section">
+    ${specsHTML ? `<div class="detail-extra-section">
       <h3>Specifications</h3>
       <table class="detail-specs-table"><tbody>${specsHTML}</tbody></table>
-    </div>
+    </div>` : ''}
 
-    <div class="detail-extra-section">
+    ${featuresHTML ? `<div class="detail-extra-section">
       <h3>Key Features</h3>
       <ul class="detail-list">${featuresHTML}</ul>
-    </div>
+    </div>` : ''}
 
     <div class="detail-extra-section">
       <h3>Delivery & Returns</h3>
@@ -4456,42 +4457,11 @@ function timeAgo(timestamp) {
 }
 
 function getSpecsForProduct(p) {
-  const cat = p.category;
-  const base = { 'Brand': 'Anaura Premium', 'Model': p.title, 'Country of Origin': 'India', 'Warranty': (window.__siteSetting && window.__siteSetting('product_warranty')) || '1 Year', 'In Box': 'Product + User Manual' };
-  const extras = {
-    shoes: { 'Type': 'Sneakers', 'Material': 'Mesh + Rubber', 'Closure': 'Lace-up', 'Ideal For': 'Running, Casual' },
-    clothes: { 'Fabric': 'Premium Cotton / Silk', 'Fit': 'Regular', 'Sleeve': 'As per style', 'Care': 'Dry clean recommended' },
-    electronics: { 'Connectivity': 'Bluetooth / WiFi', 'Warranty': '1 Year Manufacturer' },
-    accessories: { 'Material': 'Premium Alloy / Leather', 'Finish': 'Matte / Glossy', 'Style': 'Modern Classic' },
-    bags: { 'Material': 'Genuine / Faux Leather', 'Closure': 'Zipper', 'Water Resistant': 'Yes' },
-    sports: { 'Material': 'High-grade Polymer', 'Ideal For': 'Home & Gym' },
-    kitchen: { 'Material': 'Stainless Steel / Ceramic', 'Dishwasher Safe': 'Yes' },
-    home: { 'Material': 'Ceramic / Fabric / MDF', 'Handcrafted': 'Yes' },
-    toys: { 'Age Group': '3+ Years', 'Material': 'Non-toxic Plastic / Wood', 'Safety': 'BIS Certified' },
-    books: { 'Format': 'Paperback', 'Language': 'English / Hindi', 'Binding': 'Perfect Binding' },
-    fragrance: { 'Fragrance Type': 'Long-lasting', 'Longevity': '8-12 hours' },
-    beauty: { 'Skin Type': 'All Types', 'Paraben-Free': 'Yes', 'Dermatologically Tested': 'Yes' }
-  };
-  return { ...base, ...(extras[cat] || {}) };
+  const o = {}; if (p.brand) o['Brand'] = p.brand; if (p.weight) o['वज़न'] = p.weight + ' g'; if (p.dimensions) o['नाप'] = p.dimensions;
+  Object.entries(p.specs || {}).forEach(([k, v]) => { if (String(v).trim()) o[k] = v; });
+  return o;
 }
-function getFeaturesForProduct(p) {
-  const common = ['Premium quality materials for long-lasting durability', 'Ergonomically designed for maximum comfort', 'Modern and elegant design that suits every lifestyle', 'Perfect for gifting on special occasions', 'Backed by manufacturer warranty', 'Easy 7-day returns if not satisfied'];
-  const specific = {
-    shoes: ['Breathable mesh upper for all-day comfort', 'Responsive cushioning for smooth stride', 'Durable rubber outsole'],
-    clothes: ['Soft and breathable fabric', 'Colour-fast dye', 'Pre-shrunk for consistent fit'],
-    electronics: ['Latest generation technology', 'Energy efficient design', 'Portable form factor'],
-    accessories: ['Premium finish', 'Water resistant', 'Scratch resistant'],
-    bags: ['Multiple compartments', 'Reinforced stitching', 'Water resistant material'],
-    sports: ['Non-slip grip', 'Durable construction', 'Portable and easy to store'],
-    kitchen: ['Food-grade safe', 'Easy to clean', 'Heat resistant'],
-    home: ['Handcrafted with care', 'Timeless design', 'Easy to maintain'],
-    toys: ['Non-toxic child-safe', 'Educational and fun', 'BIS certified'],
-    books: ['High quality paper', 'Clear and readable font', 'Great gift option'],
-    fragrance: ['Long-lasting fragrance', 'Premium ingredients', 'Elegant packaging'],
-    beauty: ['Dermatologically tested', 'Suitable for all skin types', 'Cruelty-free']
-  };
-  return [...(specific[p.category] || []), ...common.slice(0, 4)];
-}
+function getFeaturesForProduct(p) { return (p.highlights || []).map(String).filter(Boolean); }
 
 function closeProductPage(fromPopstate) {
   const detail = document.getElementById('productDetailPage');
@@ -5809,7 +5779,7 @@ ${COD?`<div class="ac-opt ${payment==='cod'?'on':''}" data-p="cod"><div><b>क�
  /* defaults: used until/unless the database has its own text + images (table: site_settings, columns key / value) */
  const DEF={
    /* editable from the admin panel (table site_settings, one row per key) */
-   product_badges:'Premium Quality\n100% Authentic\nWarranty',product_warranty:'1 Year',return_policy:'सामान मिलने के 7 दिन के अंदर वापसी की जा सकती है।',
+   product_badges:'',product_warranty:'',return_policy:'सामान मिलने के 7 दिन के अंदर वापसी की जा सकती है।',
    delivery_standard_label:'सामान्य डिलीवरी',delivery_standard_fee:'0',delivery_standard_time:'5–7 दिन',
    delivery_express_label:'एक्सप्रेस डिलीवरी',delivery_express_fee:'99',delivery_express_time:'1–2 दिन',
    app_link:'',favicon_url:'',brand_name:'Anaura',brand_tagline:'Online Store',logo_url:'https://files.catbox.moe/t834a6.jpeg',
