@@ -53,7 +53,7 @@ const MENU=[['home','होम',yes],['orders','Order',perm('orders','delivery')
 const KEY={coupons:['code'],message_templates:['event','channel']};
 const CRUD={cash_deposits:[['delivery_boy_id','Delivery वाला','select','delivery_boys'],['amount','दुकान को दिए ₹','number']],
 product_variants:[['product_id','Product','select','Products'],['color','रंग'],['size','Size'],['price','दाम ₹','number'],['stock','शुरुआती Stock','number'],['is_active','चालू','checkbox']],
-products:[['title','नाम'],['category_id','Category','select','categories'],['brand_id','Brand','select','brands'],['price','दाम ₹','number'],['mrp','MRP ₹','number'],['gst_percent','GST %','select',[0,5,12,18,28]],['description','जानकारी'],['main_image','Photo (कई चुन सकते हैं, पहली मुख्य होगी)','file'],['is_active','चालू','checkbox'],['is_featured','Home पर आगे','checkbox']],
+products:[['title','नाम'],['category_id','Category','select','categories'],['brand_id','Brand','select','brands'],['price','दाम ₹','number'],['mrp','MRP ₹','number'],['gst_percent','GST %','select',[0,5,12,18,28]],['description','जानकारी'],['main_image','Photo (कई चुन सकते हैं, पहली मुख्य होगी)','file'],['weight_grams','वज़न (ग्राम)','number'],['dimensions','नाप (जैसे 10x5x2 cm)'],['highlights','खूबियाँ (हर लाइन में एक)','textarea'],['specs','विवरण (हर लाइन में "नाम: मान", जैसे RAM: 8 GB)','textarea'],['is_active','चालू','checkbox'],['is_featured','Home पर आगे','checkbox']],
 coupons:[['code','Code (बड़े अक्षर)'],['kind','प्रकार','select',['rupees','percent']],['value','छूट','number'],['min_order','कम से कम Order ₹','number'],['expires_at','कब तक','date'],['max_uses','कितनी बार','number'],['used_count','कितनी बार चला','info'],['is_active','चालू','checkbox']],
 returns:[['order_id','Order','select','orders'],['reason','वजह'],['status','हालत','select',['requested','approved','rejected','refunded']],['refund_amount','वापसी ₹','number']],
 delivery_boys:[['name','नाम'],['phone','Phone'],['email','Email','email'],['is_active','चालू','checkbox']],
@@ -102,6 +102,7 @@ async function crud(t,row){const f=CRUD[t],rows=ok(await sb.from(t==='products'?
  for(const [k,,type,src] of f)if(type==='select')opt[k]=Array.isArray(src)?src.map(x=>[x,x]):(ok(await sb.from(src).select('*'))).map(x=>[x.id,x.name||x.title||'#'+x.order_no]);
  const show=(k,v)=>v===true?'✓':v===false?'—':k==='main_image'&&v?'':opt[k]?.find(o=>o[0]==v)?.[1]??v;
  const input=([k,l,type='text'])=>{const v=row?.[k];
+  if(type==='textarea'){let v2=v;if(k==='highlights')v2=(Array.isArray(v)?v:[]).join('\n');if(k==='specs')v2=Object.entries(v&&typeof v==='object'&&!Array.isArray(v)?v:{}).map(([a,b])=>a+': '+b).join('\n');return `<label>${l}<textarea id="f_${k}" rows="4">${esc(v2)}</textarea></label>`}
   if(type==='info')return '';
   if(type==='pages')return `<p>${l}</p><select id="pre"><option value="">तैयार समूह चुनें</option></select>${PAGES.map(x=>`<label class="chk"><input type="checkbox" name="pg" value="${x}" ${v?.includes(x)?'checked':''}>${x}</label>`).join('')}<br>`;
   if(type==='checkbox')return `<label class="chk"><input type="checkbox" id="f_${k}" ${(row?v:k==='is_active')?'checked':''}>${l}</label><br>`;
@@ -109,13 +110,13 @@ async function crud(t,row){const f=CRUD[t],rows=ok(await sb.from(t==='products'?
   return `<label>${l}<input id="f_${k}" type="${type}" ${type==='file'?`accept="image/*" ${t==='products'?'multiple':''}`:`value="${esc(type==='date'?v?.slice(0,10):v)}"`}></label>`};
  $('v').innerHTML=(me.guest?'<div class="card">सिर्फ़ देखने के लिए। बदलने के लिए Login करें।</div>':`<div class="card">${f.map(input).join('')}<button id="save">${row?'बदलाव save करें':'नया जोड़ें'}</button></div>`)+'<button class="g" id="dl">Excel (CSV)</button>'+table([...f.map(x=>x[1]),''],rows.map((r,i)=>`<tr>${f.map(([k])=>`<td>${esc(show(k,r[k]))}</td>`).join('')}<td>${me.guest?'':`<button class="g" data-e="${i}">बदलें</button> <button class="g" data-d="${i}">हटाएँ</button>`}</td></tr>`));
  $('dl').onclick=()=>csv(t,rows);
- if(t==='products'&&!me.guest){const COLS=['title','category','price','mrp','discount','rating','reviews_count','emi','tag','description','main_image','gallery','stock','gst_percent'];
+ if(t==='products'&&!me.guest){const COLS=['title','category','price','mrp','discount','rating','reviews_count','emi','tag','description','main_image','gallery','stock','gst_percent','weight_grams','dimensions','highlights','specs','colors','sizes'];
   $('dl').insertAdjacentHTML('afterend','<button class="g" id="tp">खाली CSV Format</button><button class="g" id="tx">खाली Excel Format</button><label class="card" style="display:block">1) Photos चुनें (अगर Excel में photo के नाम लिखे हैं): कई photos एक साथ या ZIP<input type="file" id="imp" accept="image/*,.zip" multiple></label><label class="card" style="display:block">या पूरा Folder चुनें<input type="file" id="impf" webkitdirectory multiple></label><p id="pc" style="margin:0 0 10px"></p><label class="card" style="display:block">2) Excel (.xlsx) या CSV फ़ाइल डालें<input type="file" id="im" accept=".xlsx,.xls,.csv"></label>');
   for(const id of ['imp','impf'])$(id).onchange=async e=>{try{await addPool([...e.target.files]);$('pc').textContent=POOL.size+' photos तैयार हैं। अब नीचे Excel/CSV डालिए'}catch(err){say(err.message)}};
   $('tp').onclick=()=>csv('product_format',[Object.fromEntries(COLS.map(k=>[k,'']))]);
   $('tx').onclick=()=>{if(!window.XLSX)return say('Excel library लोड नहीं हुई, इंटरनेट जाँचें');const wb=XLSX.utils.book_new();
    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([COLS]),'Products');
-   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['खाना','क्या लिखें'],['title','नाम (ज़रूरी)'],['category','Category का slug, जैसे shoes (Category page में देखें)'],['price','दाम सिर्फ़ संख्या में (ज़रूरी)'],['mrp / discount / emi','संख्या, चाहें तो खाली'],['tag','जैसे Best Seller'],['description','जानकारी'],['main_image','मुख्य photo का https:// link'],['gallery','बाकी photos के link, बीच में | लगाकर'],['stock','कितना माल है'],['gst_percent','0, 5, 12, 18 या 28']]),'निर्देश');
+   XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['खाना','क्या लिखें'],['title','नाम (ज़रूरी)'],['category','Category का slug, जैसे shoes (Category page में देखें)'],['price','दाम सिर्फ़ संख्या में (ज़रूरी)'],['mrp / discount / emi','संख्या, चाहें तो खाली'],['tag','जैसे Best Seller'],['description','जानकारी'],['main_image','मुख्य photo का https:// link'],['gallery','बाकी photos के link, बीच में | लगाकर'],['stock','कितना माल है'],['gst_percent','0, 5, 12, 18 या 28'],['highlights','खूबियाँ, बीच में | लगाकर (खाली छोड़ें तो कुछ नहीं दिखेगा)'],['specs','विवरण "नाम: मान" ऐसे, बीच में | लगाकर, जैसे RAM: 8 GB|Brand: Google'],['colors','रंग, बीच में | लगाकर (खाली तो रंग का चुनाव नहीं दिखेगा)'],['sizes','Size, बीच में | लगाकर'],['weight_grams / dimensions','वज़न और नाप']]),'निर्देश');
    XLSX.writeFile(wb,'product_format.xlsx')};
   const readRows=async f=>{if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX)throw new Error('Excel पढ़ने वाली library लोड नहीं हुई, इंटरनेट जाँचें');
     const wb=XLSX.read(await f.arrayBuffer(),{type:'array'});return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,defval:'',raw:true}).map(r=>r.map(v=>String(v??''))).filter(r=>r.some(v=>v.trim()))}
@@ -127,7 +128,7 @@ async function crud(t,row){const f=CRUD[t],rows=ok(await sb.from(t==='products'?
      for(const k of Object.keys(d))if(!k)delete d[k];
      if(!d.title){bad.push(`लाइन ${i+2}: नाम खाली है`);continue}
      if(have.has(d.title.toLowerCase())){bad.push(`लाइन ${i+2}: "${d.title}" पहले से मौजूद है, छोड़ दिया`);continue}
-     let wrong=null;for(const k of ['price','mrp','discount','rating','reviews_count','emi','legacy_id','stock','gst_percent'])if(d[k]!=null){d[k]=Number(String(d[k]).replace(/[₹,\s]/g,''));if(!isFinite(d[k]))wrong=k}
+     let wrong=null;for(const k of ['price','mrp','discount','rating','reviews_count','emi','legacy_id','stock','gst_percent','weight_grams'])if(d[k]!=null){d[k]=Number(String(d[k]).replace(/[₹,\s]/g,''));if(!isFinite(d[k]))wrong=k}
      if(wrong){bad.push(`लाइन ${i+2}: "${wrong}" में संख्या होनी चाहिए`);continue}
      if(!(d.price>0)){bad.push(`लाइन ${i+2}: दाम गलत या खाली`);continue}
      if(!d.category){bad.push(`लाइन ${i+2}: Category खाली है (बिना Category का Product website पर नहीं दिखता)`);continue}
@@ -135,7 +136,16 @@ async function crud(t,row){const f=CRUD[t],rows=ok(await sb.from(t==='products'?
      try{const rs=async v=>{if(!v)return null;if(/^https?:\/\//i.test(v))return v;const key=v.split(/[\\/]/).pop().trim().toLowerCase(),f=POOL.get(key);if(!f)throw new Error(`photo "${v}" चुनी हुई photos में नहीं मिली`);if(!DONE.has(key))DONE.set(key,await upImg(f));return DONE.get(key)};
       if(d.main_image)d.main_image=await rs(d.main_image);if(d.gallery){const g=[];for(const s of d.gallery.split('|').map(x=>x.trim()).filter(Boolean))g.push(await rs(s));if(g.length){d.images=g;if(!d.main_image)d.main_image=g[0]}}delete d.gallery}
      catch(er){bad.push(`लाइन ${i+2}: ${er.message}`);continue}
-     d.stock=d.stock||0;d.gst_percent=d.gst_percent||0;for(const k of Object.keys(d))if(d[k]===null)delete d[k];const r=await sb.from('Products').insert(d);r.error?bad.push(`लाइन ${i+2}: ${r.error.message}`):(n++,have.add(d.title.toLowerCase()))}
+     d.stock=d.stock||0;d.gst_percent=d.gst_percent||0;
+     if(d.highlights)d.highlights=d.highlights.split('|').map(s=>s.trim()).filter(Boolean);
+     if(d.specs)d.specs=Object.fromEntries(d.specs.split('|').map(x=>{const q=x.indexOf(':');return q>0?[x.slice(0,q).trim(),x.slice(q+1).trim()]:null}).filter(Boolean));
+     const cl=String(d.colors||'').split('|').map(s=>s.trim()).filter(Boolean),sz=String(d.sizes||'').split('|').map(s=>s.trim()).filter(Boolean);delete d.colors;delete d.sizes;
+     for(const k of Object.keys(d))if(d[k]===null)delete d[k];
+     const r=await sb.from('Products').insert(d).select('id').single();
+     if(r.error){bad.push(`लाइन ${i+2}: ${r.error.message}`);continue}
+     n++;have.add(d.title.toLowerCase());
+     const vr=[...cl.map(c=>({product_id:r.data.id,color:c,stock:d.stock})),...sz.map(z=>({product_id:r.data.id,size:z,stock:d.stock}))];
+     if(vr.length){const v=await sb.from('product_variants').insert(vr);if(v.error)bad.push(`लाइन ${i+2}: रंग/Size नहीं जुड़े (${v.error.message})`)}}
    }catch(err){bad.push(err.message||String(err))}
    e.target.value='';await crud(t);$('v').insertAdjacentHTML('afterbegin',`<div class="card">${n} Product बने<br>${bad.map(esc).join('<br>')}</div>`)}}
  $('v').onclick=async e=>{const{e:ed,d}=e.target.dataset;if(ed)crud(t,rows[ed]);if(d&&confirm('पक्का हटाना है?')){ok(await sb.from(db).delete().match(match(rows[d])));crud(t)}};
@@ -152,6 +162,7 @@ async function crud(t,row){const f=CRUD[t],rows=ok(await sb.from(t==='products'?
   const REQ={products:['title','price'],categories:['name','slug'],brands:['name'],coupons:['code','value'],delivery_boys:['name','phone'],expenses:['category','amount'],delivery_zones:['name'],admins:['email']};
   for(const k of REQ[t]||[])if(d[k]===null||d[k]===undefined||d[k]===''||(['price','value','amount'].includes(k)&&!(Number(d[k])>0)))return say(`"${f.find(x=>x[0]===k)[1]}" भरना ज़रूरी है`);
   if(t==='products'&&!row&&!d.category_id)return say('Category चुनिए, वरना Product website पर नहीं दिखेगा');
+  if(t==='products'){const ls=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);d.highlights=ls(d.highlights);d.specs=Object.fromEntries(ls(d.specs).map(x=>{const i=x.indexOf(':');return i>0?[x.slice(0,i).trim(),x.slice(i+1).trim()]:[x,'']}).filter(([a,b])=>a&&b))}
   ok(row?await sb.from(db).update(d).match(match(row)):await sb.from(db).insert(d));if(t==='returns'&&['approved','refunded'].includes(d.status))ok(await sb.from('orders').update({order_status:'returned'}).eq('id',d.order_id));say('Save हो गया');crud(t)}}
 const ST={pending:'बाकी',preparing:'तैयार हो रहा',shipped:'निकल गया',delivered:'पहुँच गया',returned:'वापस',cancelled:'रद्द'};
 const VIEWS={
